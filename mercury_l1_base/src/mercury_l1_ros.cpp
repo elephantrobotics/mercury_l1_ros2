@@ -220,9 +220,9 @@ void MERCURY_L1::disableDTR_RTS(int fd) {
 
 void MERCURY_L1::cmdCallback(const geometry_msgs::msg::Twist::SharedPtr msg)
 {
-  linearX = std::clamp(msg->linear.x, -1.5, 1.5);
-  linearY = std::clamp(msg->linear.y, -1.0, 1.0);
-  angularZ = std::clamp(msg->angular.z, -1.0, 1.0);
+  linearX = std::clamp(msg->linear.x, -0.9, 0.9);
+  linearY = 0.0;
+  angularZ = std::clamp(msg->angular.z, -3.0, 3.0);
 
   int16_t x_send = static_cast<int16_t>(linearX * 100);
   int16_t y_send = static_cast<int16_t>(linearY * 100);
