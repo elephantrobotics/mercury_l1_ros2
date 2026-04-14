@@ -22,7 +22,7 @@ def generate_launch_description():
             executable='pointcloud_to_laserscan_node',
 
             remappings=[
-                ('cloud_in', '/unilidar/cloud'),  # Input: Unitree LiDAR point cloud topic
+                ('cloud_in', '/livox/lidar'),  # Input: Unitree LiDAR point cloud topic
                 ('scan', '/scan')                 # Output: standard LaserScan topic
             ],
             parameters=[{

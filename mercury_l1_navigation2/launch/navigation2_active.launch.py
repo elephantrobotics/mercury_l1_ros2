@@ -17,7 +17,7 @@ def generate_launch_description():
         default=os.path.join(
             get_package_share_directory('mercury_l1_navigation2'),
             'map',
-            'map.yaml'))
+            'map_test.yaml'))
 
     param_file_name = 'mercuryl1.yaml'
     param_dir = LaunchConfiguration(
@@ -32,7 +32,7 @@ def generate_launch_description():
     rviz_config_dir = os.path.join(
         get_package_share_directory('mercury_l1_navigation2'),
         'rviz',
-        'agvpro_navigation2.rviz')
+        'mercuryl1_navigation2.rviz')
 
     return LaunchDescription([
         DeclareLaunchArgument(

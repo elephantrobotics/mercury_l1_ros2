@@ -1,14 +1,14 @@
 import os
 from launch import LaunchDescription
 from launch.conditions import IfCondition
-from launch_ros.actions import Node,PushRosNamespace
-from launch.actions import DeclareLaunchArgument,IncludeLaunchDescription
-from launch.substitutions import Command,LaunchConfiguration,PythonExpression
+from launch_ros.actions import Node, PushRosNamespace
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.substitutions import Command, LaunchConfiguration, PythonExpression, FindExecutable, PathJoinSubstitution
 from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch_ros.parameter_descriptions import ParameterValue
 from ament_index_python.packages import get_package_share_directory
 
 def include_lidar(pkg_name, launch_file, enable_lidar, lidar_type, expected_type):
-
     return IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(
@@ -26,7 +26,6 @@ def include_lidar(pkg_name, launch_file, enable_lidar, lidar_type, expected_type
     )
 
 def generate_launch_description():
-
     port_name_arg = LaunchConfiguration('port_name')
     namespace = LaunchConfiguration('namespace')
     lidar_type = LaunchConfiguration('lidar_type')
@@ -38,12 +37,16 @@ def generate_launch_description():
         'mercury_l1.urdf'
     )
 
-    robot_description_content = Command([
-        'xacro ',
-        urdf_file,
-        ' namespace:=',
-        PythonExpression(['"', namespace, '" + "/" if "', namespace, '" != "" else ""']),
-    ])
+    robot_description_content = ParameterValue(
+        Command([
+            FindExecutable(name='xacro'),
+            ' ',
+            urdf_file,
+            ' namespace:=',
+            PythonExpression(['"', namespace, '" + "/" if "', namespace, '" != "" else ""']),
+        ]),
+        value_type=str
+    )
 
     declare_port_name_arg = DeclareLaunchArgument(
         'port_name', 
@@ -65,7 +68,7 @@ def generate_launch_description():
 
     declare_lidar_type_arg = DeclareLaunchArgument(
         'lidar_type',
-        default_value='n10p',
+        default_value='mid360',
         description='Lidar type: mid360'
     )
 
@@ -98,7 +101,7 @@ def generate_launch_description():
     )
 
     lidar_launchs = [
-        include_lidar('livox_ros_driver2', 'MID360_launch.py',enable_lidar, lidar_type, 'mid360'),
+        include_lidar('livox_ros_driver2', 'MID360_launch.py', enable_lidar, lidar_type, 'mid360'),
     ]
 
     return LaunchDescription(
