@@ -23,4 +23,17 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
+install(DIRECTORY launch
+  DESTINATION share/${PROJECT_NAME}/
+)
+
+install(DIRECTORY param
+  DESTINATION share/${PROJECT_NAME}/
+  PATTERN "*.yaml"
+)
+
+install(
+  DIRECTORY launch map param rviz scripts
+  DESTINATION share/${PROJECT_NAME}
+)
 ament_package()

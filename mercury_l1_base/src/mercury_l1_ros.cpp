@@ -306,7 +306,7 @@ bool MERCURY_L1::readData()
   std::vector<uint8_t> recv_buf;
   recv_buf.push_back(0xFE);
   recv_buf.push_back(0xFE);
-  recv_buf.push_back(0x1C);
+  recv_buf.push_back(data_buf.size());
   recv_buf.insert(recv_buf.end(), data_buf.begin(), data_buf.end());
   
   // print_hex("recv_buf", recv_buf); //debug
